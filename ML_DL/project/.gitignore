@@ -1,0 +1,64 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+.env
+
+# Data (tracked exclusively via DVC, never committed to Git)
+data/raw/*.csv
+data/raw/*.parquet
+data/processed/
+data/features/
+
+# Models and binary weights (tracked via DVC or excluded if large like BERT)
+models/
+*.joblib
+*.pkl
+*.h5
+*.pt
+*.pth
+*.safetensors
+*.bin
+
+# MLflow local server & tracking artifacts
+mlruns/
+mlartifacts/
+mlflow_server/
+mlflow.db
+mlflow_fallback.db
+*.db
+*.db-shm
+*.db-wal
+
+# Hydra outputs & multirun sweeps
+outputs/
+multirun/
+
+# DVC local remote configuration (machine-specific)
+.dvc/config.local
+
+# Temporary report build artifacts & submission zips
+reports/build/
+deliverables/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk

@@ -1,0 +1,17 @@
+{
+  "model": "naive_bayes",
+  "accuracy": 0.97932,
+  "macro_f1": 0.97826,
+  "weighted_f1": 0.9793,
+  "macro_precision": 0.98082,
+  "macro_recall": 0.97624,
+  "train_seconds": 1.616,
+  "preprocessing": "lemmatize",
+  "data_hash": "ebef0b9ab8d41ef44a02487cb5d82418",
+  "git_sha": "4bbb180",
+  "mlflow_run_id": "b635c2c407d84ae98c60c7649a09d591",
+  "mlflow_tracking_uri": "http://127.0.0.1:5000",
+  "mlflow_fallback": false,
+  "cv_accuracy_mean": 0.97428,
+  "cv_accuracy_std": 0.0046
+}

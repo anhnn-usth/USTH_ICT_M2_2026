@@ -1,0 +1,15 @@
+# Optional Docker Compose setup for running the MLflow Tracking Server in a container.
+# Alternatively, run locally inside the project venv via: bash scripts/start_mlflow.sh
+name: bbc-mlops
+
+services:
+  mlflow:
+    build: ./docker/mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow
+    restart: unless-stopped
+
+volumes:
+  mlflow-data:

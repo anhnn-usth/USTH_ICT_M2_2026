@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "best_model": "logreg",
+  "best_accuracy": 0.97932,
+  "min_accuracy_threshold": 0.93,
+  "accuracy_margin": 0.04932,
+  "best_macro_f1": 0.97854,
+  "min_macro_f1_threshold": 0.93,
+  "macro_f1_margin": 0.04854
+}

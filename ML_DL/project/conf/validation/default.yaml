@@ -1,0 +1,4 @@
+min_text_length: 10
+allow_nulls: false
+strict_labels: true
+min_rows: 100

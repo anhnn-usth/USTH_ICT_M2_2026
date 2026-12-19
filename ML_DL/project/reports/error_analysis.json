@@ -1,0 +1,350 @@
+{
+  "per_model": {
+    "logreg": {
+      "n_errors": 11,
+      "error_rate": 0.02068,
+      "top_confusion_pairs": {
+        "tech -> business": 3,
+        "business -> tech": 2,
+        "entertainment -> business": 2,
+        "entertainment -> tech": 1,
+        "business -> entertainment": 1,
+        "politics -> business": 1,
+        "entertainment -> politics": 1
+      },
+      "sample_errors": [
+        {
+          "test_idx": 3,
+          "true_label": "entertainment",
+          "pred_label": "tech",
+          "confidence": 0.2883,
+          "text_snippet": "tv show unites angolan families angolan families who are attempting to track each other down  after being separated by nearly 30 years of war  are succeeding thanks to a hugely popular tv show.  meeting point has become "
+        },
+        {
+          "test_idx": 37,
+          "true_label": "business",
+          "pred_label": "tech",
+          "confidence": 0.4146,
+          "text_snippet": "card fraudsters  targeting web  new safeguards on credit and debit card payments in shops has led fraudsters to focus on internet and phone payments  an anti-fraud agency has said.  anti-fraud consultancy retail decision"
+        },
+        {
+          "test_idx": 56,
+          "true_label": "entertainment",
+          "pred_label": "business",
+          "confidence": 0.4516,
+          "text_snippet": "german music in a  zombie  state the german music business - the third largest in the world - is  in the state of a zombie  because it has failed to respond to the challenge posed by downloading and piracy  a leading ind"
+        },
+        {
+          "test_idx": 164,
+          "true_label": "business",
+          "pred_label": "entertainment",
+          "confidence": 0.2265,
+          "text_snippet": "christmas shoppers flock to tills shops all over the uk reported strong sales on the last saturday before christmas with some claiming record-breaking numbers of festive shoppers.  a spokesman for manchester s trafford c"
+        },
+        {
+          "test_idx": 167,
+          "true_label": "tech",
+          "pred_label": "business",
+          "confidence": 0.4248,
+          "text_snippet": "argonaut founder rebuilds empire jez san  the man behind the argonaut games group which went into administration a week ago  has bought back most of the company.  the veteran games developer has taken over the cambridge-"
+        },
+        {
+          "test_idx": 297,
+          "true_label": "tech",
+          "pred_label": "business",
+          "confidence": 0.4927,
+          "text_snippet": "china  ripe  for media explosion asia is set to drive global media growth to 2008 and beyond  with china and india filling the two top spots  analysts have predicted.  japan  south korea and singapore will also be strong"
+        },
+        {
+          "test_idx": 302,
+          "true_label": "tech",
+          "pred_label": "business",
+          "confidence": 0.641,
+          "text_snippet": "games maker fights for survival one of britain s largest independent game makers  argonaut games  has been put up for sale.  the london-based company behind the harry potter games has sacked about 100 employees due to a "
+        },
+        {
+          "test_idx": 360,
+          "true_label": "politics",
+          "pred_label": "business",
+          "confidence": 0.3473,
+          "text_snippet": "msps hear renewed climate warning climate change could be completely out of control within several decades  the scottish environment protection agency is warning a committee of msps.  experts are giving evidence on the s"
+        },
+        {
+          "test_idx": 407,
+          "true_label": "entertainment",
+          "pred_label": "politics",
+          "confidence": 0.3971,
+          "text_snippet": "uganda bans vagina monologues uganda s authorities have banned the play the vagina monologues  due to open in the capital  kampala this weekend.  the ugandan media council said the performance would not be put on as it p"
+        },
+        {
+          "test_idx": 431,
+          "true_label": "business",
+          "pred_label": "tech",
+          "confidence": 0.4427,
+          "text_snippet": "id theft surge hits us consumers almost a quarter of a million us consumers complained of being targeted for identity theft in 2004  official figures suggest.  the federal trade commission said two in five of the 635 173"
+        },
+        {
+          "test_idx": 471,
+          "true_label": "entertainment",
+          "pred_label": "business",
+          "confidence": 0.3628,
+          "text_snippet": "uk s national gallery in the pink the national gallery  home to some of the uk s greatest artworks  has seen a big jump in visitor numbers.  five million visitors made the london gallery - which houses treasures like rap"
+        }
+      ]
+    },
+    "naive_bayes": {
+      "n_errors": 11,
+      "error_rate": 0.02068,
+      "top_confusion_pairs": {
+        "tech -> business": 5,
+        "entertainment -> politics": 2,
+        "entertainment -> tech": 1,
+        "business -> entertainment": 1,
+        "politics -> business": 1,
+        "entertainment -> business": 1
+      },
+      "sample_errors": [
+        {
+          "test_idx": 3,
+          "true_label": "entertainment",
+          "pred_label": "politics",
+          "confidence": 0.4366,
+          "text_snippet": "tv show unites angolan families angolan families who are attempting to track each other down  after being separated by nearly 30 years of war  are succeeding thanks to a hugely popular tv show.  meeting point has become "
+        },
+        {
+          "test_idx": 56,
+          "true_label": "entertainment",
+          "pred_label": "tech",
+          "confidence": 0.5747,
+          "text_snippet": "german music in a  zombie  state the german music business - the third largest in the world - is  in the state of a zombie  because it has failed to respond to the challenge posed by downloading and piracy  a leading ind"
+        },
+        {
+          "test_idx": 125,
+          "true_label": "business",
+          "pred_label": "entertainment",
+          "confidence": 0.4422,
+          "text_snippet": "mcdonald s to sponsor mtv show mcdonald s  the world s largest restaurant chain  is to sponsor a programme on music channel mtv as part of its latest youth market promotion.  the show advance warning highlights new talen"
+        },
+        {
+          "test_idx": 167,
+          "true_label": "tech",
+          "pred_label": "business",
+          "confidence": 0.7969,
+          "text_snippet": "argonaut founder rebuilds empire jez san  the man behind the argonaut games group which went into administration a week ago  has bought back most of the company.  the veteran games developer has taken over the cambridge-"
+        },
+        {
+          "test_idx": 297,
+          "true_label": "tech",
+          "pred_label": "business",
+          "confidence": 0.7079,
+          "text_snippet": "china  ripe  for media explosion asia is set to drive global media growth to 2008 and beyond  with china and india filling the two top spots  analysts have predicted.  japan  south korea and singapore will also be strong"
+        },
+        {
+          "test_idx": 302,
+          "true_label": "tech",
+          "pred_label": "business",
+          "confidence": 0.9725,
+          "text_snippet": "games maker fights for survival one of britain s largest independent game makers  argonaut games  has been put up for sale.  the london-based company behind the harry potter games has sacked about 100 employees due to a "
+        },
+        {
+          "test_idx": 360,
+          "true_label": "politics",
+          "pred_label": "business",
+          "confidence": 0.6331,
+          "text_snippet": "msps hear renewed climate warning climate change could be completely out of control within several decades  the scottish environment protection agency is warning a committee of msps.  experts are giving evidence on the s"
+        },
+        {
+          "test_idx": 367,
+          "true_label": "tech",
+          "pred_label": "business",
+          "confidence": 0.4615,
+          "text_snippet": "us state acts to stop  spammers  us state texas has filed a lawsuit against two men believed to be among the world s top five spammers.  it is seeking millions of dollars in damages in a civil lawsuit filed earlier this "
+        },
+        {
+          "test_idx": 407,
+          "true_label": "entertainment",
+          "pred_label": "politics",
+          "confidence": 0.7811,
+          "text_snippet": "uganda bans vagina monologues uganda s authorities have banned the play the vagina monologues  due to open in the capital  kampala this weekend.  the ugandan media council said the performance would not be put on as it p"
+        },
+        {
+          "test_idx": 412,
+          "true_label": "tech",
+          "pred_label": "business",
+          "confidence": 0.7221,
+          "text_snippet": "anti-spam laws bite spammer hard the net s self-declared spam king is seeking bankruptcy protection.  scott richter  the man behind optinrealbig.com and billions of junk mail messages  said lawsuits had forced the compan"
+        },
+        {
+          "test_idx": 471,
+          "true_label": "entertainment",
+          "pred_label": "business",
+          "confidence": 0.69,
+          "text_snippet": "uk s national gallery in the pink the national gallery  home to some of the uk s greatest artworks  has seen a big jump in visitor numbers.  five million visitors made the london gallery - which houses treasures like rap"
+        }
+      ]
+    },
+    "lstm": {
+      "n_errors": 15,
+      "error_rate": 0.0282,
+      "top_confusion_pairs": {
+        "business -> tech": 3,
+        "entertainment -> sport": 3,
+        "entertainment -> tech": 2,
+        "tech -> sport": 2,
+        "tech -> business": 2,
+        "politics -> entertainment": 1,
+        "business -> politics": 1,
+        "entertainment -> business": 1
+      },
+      "sample_errors": [
+        {
+          "test_idx": 3,
+          "true_label": "entertainment",
+          "pred_label": "tech",
+          "confidence": 0.6906,
+          "text_snippet": "tv show unites angolan families angolan families who are attempting to track each other down  after being separated by nearly 30 years of war  are succeeding thanks to a hugely popular tv show.  meeting point has become "
+        },
+        {
+          "test_idx": 20,
+          "true_label": "tech",
+          "pred_label": "sport",
+          "confidence": 0.9711,
+          "text_snippet": "set your television to wow television started off as a magical blurry image. then came the sharpness  the colour and the widescreen format. now the tv set is taking another leap forward into a crystal clear future  altho"
+        },
+        {
+          "test_idx": 37,
+          "true_label": "business",
+          "pred_label": "tech",
+          "confidence": 0.9005,
+          "text_snippet": "card fraudsters  targeting web  new safeguards on credit and debit card payments in shops has led fraudsters to focus on internet and phone payments  an anti-fraud agency has said.  anti-fraud consultancy retail decision"
+        },
+        {
+          "test_idx": 149,
+          "true_label": "entertainment",
+          "pred_label": "sport",
+          "confidence": 0.9818,
+          "text_snippet": "holmes wins  2004 top tv moment  sprinter kelly holmes  olympic victory has been named the top television moment of 2004 in a bbc poll.  holmes  800m gold medal victory beat favourite moments from drama  comedy and factu"
+        },
+        {
+          "test_idx": 164,
+          "true_label": "business",
+          "pred_label": "tech",
+          "confidence": 0.6087,
+          "text_snippet": "christmas shoppers flock to tills shops all over the uk reported strong sales on the last saturday before christmas with some claiming record-breaking numbers of festive shoppers.  a spokesman for manchester s trafford c"
+        },
+        {
+          "test_idx": 179,
+          "true_label": "entertainment",
+          "pred_label": "sport",
+          "confidence": 0.8083,
+          "text_snippet": "no charges against tv s cosby us comedian bill cosby will not face charges stemming from an allegation of sexual misconduct.  authorities in philadelphia said they found insufficient evidence to support the woman s alleg"
+        },
+        {
+          "test_idx": 187,
+          "true_label": "entertainment",
+          "pred_label": "sport",
+          "confidence": 0.7942,
+          "text_snippet": "oscars race enters final furlong the race for the oscars entered its final stages as the deadline for voters to choose their winners passed.  the 5 808 academy voters had until tuesday afternoon to return their ballots -"
+        },
+        {
+          "test_idx": 242,
+          "true_label": "entertainment",
+          "pred_label": "tech",
+          "confidence": 0.7279,
+          "text_snippet": "public show for reynolds portrait sir joshua reynolds  portrait of omai will get a public airing following fears it would stay hidden because of an export wrangle.  the tate gallery unsuccessfully tried to buy the pictur"
+        },
+        {
+          "test_idx": 259,
+          "true_label": "politics",
+          "pred_label": "entertainment",
+          "confidence": 0.9531,
+          "text_snippet": "mp s shock at long lost daughter labour mp stephen pound has told of his shock and his joy on learning he fathered a daughter when he was  out of control  during the  wild  1960s.  lucy  36  tracked down mr pound after h"
+        },
+        {
+          "test_idx": 263,
+          "true_label": "business",
+          "pred_label": "politics",
+          "confidence": 0.8554,
+          "text_snippet": "uk young top euro earnings league british children enjoy the highest average annual income in europe - more than double that of spanish or italian youngsters  a report suggests.  children in the uk between the ages of 10"
+        },
+        {
+          "test_idx": 297,
+          "true_label": "tech",
+          "pred_label": "business",
+          "confidence": 0.5086,
+          "text_snippet": "china  ripe  for media explosion asia is set to drive global media growth to 2008 and beyond  with china and india filling the two top spots  analysts have predicted.  japan  south korea and singapore will also be strong"
+        },
+        {
+          "test_idx": 302,
+          "true_label": "tech",
+          "pred_label": "business",
+          "confidence": 0.7355,
+          "text_snippet": "games maker fights for survival one of britain s largest independent game makers  argonaut games  has been put up for sale.  the london-based company behind the harry potter games has sacked about 100 employees due to a "
+        },
+        {
+          "test_idx": 323,
+          "true_label": "tech",
+          "pred_label": "sport",
+          "confidence": 0.9722,
+          "text_snippet": "blinx sequel purrs nicely the original blinx was intended to convert many platform game lovers to microsoft s then new xbox console.  its sharp graphics and novel gameplay  with the main character able to pause  slow  re"
+        },
+        {
+          "test_idx": 431,
+          "true_label": "business",
+          "pred_label": "tech",
+          "confidence": 0.999,
+          "text_snippet": "id theft surge hits us consumers almost a quarter of a million us consumers complained of being targeted for identity theft in 2004  official figures suggest.  the federal trade commission said two in five of the 635 173"
+        },
+        {
+          "test_idx": 471,
+          "true_label": "entertainment",
+          "pred_label": "business",
+          "confidence": 0.6672,
+          "text_snippet": "uk s national gallery in the pink the national gallery  home to some of the uk s greatest artworks  has seen a big jump in visitor numbers.  five million visitors made the london gallery - which houses treasures like rap"
+        }
+      ]
+    }
+  },
+  "shared_errors": [
+    {
+      "test_idx": 3,
+      "true_label": "entertainment",
+      "predictions": {
+        "logreg": "tech",
+        "naive_bayes": "politics",
+        "lstm": "tech"
+      },
+      "text_snippet": "tv show unites angolan families angolan families who are attempting to track each other down  after being separated by nearly 30 years of war  are succeeding thanks to a hugely popular tv show.  meeting point has become one of tv angola s m"
+    },
+    {
+      "test_idx": 297,
+      "true_label": "tech",
+      "predictions": {
+        "logreg": "business",
+        "naive_bayes": "business",
+        "lstm": "business"
+      },
+      "text_snippet": "china  ripe  for media explosion asia is set to drive global media growth to 2008 and beyond  with china and india filling the two top spots  analysts have predicted.  japan  south korea and singapore will also be strong players  but china "
+    },
+    {
+      "test_idx": 302,
+      "true_label": "tech",
+      "predictions": {
+        "logreg": "business",
+        "naive_bayes": "business",
+        "lstm": "business"
+      },
+      "text_snippet": "games maker fights for survival one of britain s largest independent game makers  argonaut games  has been put up for sale.  the london-based company behind the harry potter games has sacked about 100 employees due to a severe cash crisis. "
+    },
+    {
+      "test_idx": 471,
+      "true_label": "entertainment",
+      "predictions": {
+        "logreg": "business",
+        "naive_bayes": "business",
+        "lstm": "business"
+      },
+      "text_snippet": "uk s national gallery in the pink the national gallery  home to some of the uk s greatest artworks  has seen a big jump in visitor numbers.  five million visitors made the london gallery - which houses treasures like raphael s madonna of th"
+    }
+  ]
+}

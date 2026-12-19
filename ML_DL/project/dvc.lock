@@ -1,0 +1,401 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m bbc_mlops.validate
+    deps:
+    - path: data/raw/bbc-text.csv
+      hash: md5
+      md5: ebef0b9ab8d41ef44a02487cb5d82418
+      size: 4832193
+    - path: src/bbc_mlops/validate.py
+      hash: md5
+      md5: 01354cc3ab59685298c153af7b04e27e
+      size: 5558
+    params:
+      conf/data/bbc.yaml:
+        label_col: category
+        raw_path: data/raw/bbc-text.csv
+        text_col: text
+        valid_labels:
+        - business
+        - entertainment
+        - politics
+        - sport
+        - tech
+      conf/validation/default.yaml:
+        allow_nulls: false
+        min_rows: 100
+        min_text_length: 10
+        strict_labels: true
+    outs:
+    - path: reports/validation_report.json
+      hash: md5
+      md5: 97815de8a7ccaeeaf4f385d9750abf76
+      size: 458
+  prepare:
+    cmd: python -m bbc_mlops.prepare preprocessing=lemmatize
+    deps:
+    - path: data/raw/bbc-text.csv
+      hash: md5
+      md5: ebef0b9ab8d41ef44a02487cb5d82418
+      size: 4832193
+    - path: reports/validation_report.json
+      hash: md5
+      md5: 97815de8a7ccaeeaf4f385d9750abf76
+      size: 458
+    - path: src/bbc_mlops/prepare.py
+      hash: md5
+      md5: 35caae93ea56676c47d8aa0d99a8ef71
+      size: 6732
+    params:
+      conf/config.yaml:
+        seed: 42
+      conf/data/bbc.yaml:
+        label_col: category
+        raw_path: data/raw/bbc-text.csv
+        stratify: true
+        test_size: 0.25
+        text_col: text
+        valid_labels:
+        - business
+        - entertainment
+        - politics
+        - sport
+        - tech
+      conf/pipeline.yaml:
+        preprocessing: lemmatize
+      conf/preprocessing/lemmatize.yaml:
+        keep_alphabetic_only: true
+        keep_negation_stopwords:
+        - my
+        - haven't
+        - aren't
+        - can
+        - no
+        - why
+        - through
+        - herself
+        - she
+        - he
+        - himself
+        - you
+        - you're
+        - myself
+        - not
+        - here
+        - some
+        - do
+        - does
+        - did
+        - will
+        - don't
+        - doesn't
+        - didn't
+        - won't
+        - should
+        - should've
+        - couldn't
+        - mightn't
+        - mustn't
+        - shouldn't
+        - hadn't
+        - wasn't
+        - wouldn't
+        lowercase: true
+        min_token_length: 2
+        name: lemmatize
+        normalization: lemmatize
+        remove_stopwords: true
+        remove_urls: true
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 592958daaf78deacfaa2eab62ec3f054.dir
+      size: 4874698
+      nfiles: 3
+  features:
+    cmd: python -m bbc_mlops.features preprocessing=lemmatize
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 592958daaf78deacfaa2eab62ec3f054.dir
+      size: 4874698
+      nfiles: 3
+    - path: src/bbc_mlops/features.py
+      hash: md5
+      md5: 362605174c5995df37eabd9ee6db3d89
+      size: 3440
+    params:
+      conf/config.yaml:
+        seed: 42
+      conf/features/tfidf.yaml:
+        max_df: 1.0
+        max_features:
+        min_df: 1
+        ngram_max: 2
+        ngram_min: 1
+        norm: l2
+        sublinear_tf: true
+    outs:
+    - path: data/features
+      hash: md5
+      md5: 44ac4bd72606b77d381b69ac562d7724.dir
+      size: 11963658
+      nfiles: 6
+  train@logreg:
+    cmd: python -m bbc_mlops.train model=logreg preprocessing=lemmatize
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 44ac4bd72606b77d381b69ac562d7724.dir
+      size: 11963658
+      nfiles: 6
+    - path: src/bbc_mlops/models.py
+      hash: md5
+      md5: ef54b63c4f2e12c9749394135ecc735f
+      size: 12434
+    - path: src/bbc_mlops/plotting.py
+      hash: md5
+      md5: 80fa7b67ab5e6b6892d404c2834648eb
+      size: 6889
+    - path: src/bbc_mlops/tracking.py
+      hash: md5
+      md5: 52c8b00fb03c5f372f21f16ff528e5db
+      size: 5705
+    - path: src/bbc_mlops/train.py
+      hash: md5
+      md5: 54a6b1cd2a48af614614c22fd43ae105
+      size: 12173
+    params:
+      conf/config.yaml:
+        seed: 42
+      conf/model/logreg.yaml:
+        C: 5.0
+        class_weight:
+        cv_folds: 5
+        family: classical
+        max_iter: 1000
+        name: logreg
+        solver: lbfgs
+    outs:
+    - path: models/logreg
+      hash: md5
+      md5: 00eff6546e22fb13534155baa8cacccb.dir
+      size: 11205341
+      nfiles: 5
+    - path: reports/metrics/logreg.json
+      hash: md5
+      md5: 22863b0c07d2552db98d90a79d5111d9
+      size: 481
+  train@naive_bayes:
+    cmd: python -m bbc_mlops.train model=naive_bayes preprocessing=lemmatize
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 44ac4bd72606b77d381b69ac562d7724.dir
+      size: 11963658
+      nfiles: 6
+    - path: src/bbc_mlops/models.py
+      hash: md5
+      md5: ef54b63c4f2e12c9749394135ecc735f
+      size: 12434
+    - path: src/bbc_mlops/plotting.py
+      hash: md5
+      md5: 80fa7b67ab5e6b6892d404c2834648eb
+      size: 6889
+    - path: src/bbc_mlops/tracking.py
+      hash: md5
+      md5: 52c8b00fb03c5f372f21f16ff528e5db
+      size: 5705
+    - path: src/bbc_mlops/train.py
+      hash: md5
+      md5: 54a6b1cd2a48af614614c22fd43ae105
+      size: 12173
+    params:
+      conf/config.yaml:
+        seed: 42
+      conf/model/naive_bayes.yaml:
+        alpha: 0.05
+        cv_folds: 5
+        family: classical
+        fit_prior: true
+        name: naive_bayes
+    outs:
+    - path: models/naive_bayes
+      hash: md5
+      md5: e4a65166b05d5eea635a0525b1bcccf7.dir
+      size: 22269736
+      nfiles: 5
+    - path: reports/metrics/naive_bayes.json
+      hash: md5
+      md5: fc7ec4e4da0ccf130221b8e9c0cc3b2f
+      size: 483
+  train@lstm:
+    cmd: python -m bbc_mlops.train model=lstm preprocessing=lemmatize
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 592958daaf78deacfaa2eab62ec3f054.dir
+      size: 4874698
+      nfiles: 3
+    - path: src/bbc_mlops/models.py
+      hash: md5
+      md5: ef54b63c4f2e12c9749394135ecc735f
+      size: 12434
+    - path: src/bbc_mlops/plotting.py
+      hash: md5
+      md5: 80fa7b67ab5e6b6892d404c2834648eb
+      size: 6889
+    - path: src/bbc_mlops/tracking.py
+      hash: md5
+      md5: 52c8b00fb03c5f372f21f16ff528e5db
+      size: 5705
+    - path: src/bbc_mlops/train.py
+      hash: md5
+      md5: 54a6b1cd2a48af614614c22fd43ae105
+      size: 12173
+    params:
+      conf/config.yaml:
+        seed: 42
+      conf/model/lstm.yaml:
+        batch_size: 64
+        bidirectional: true
+        dense_dim: 64
+        dropout: 0.25
+        embed_dim: 128
+        epochs: 20
+        family: deep_learning
+        grad_clip: 1.0
+        hidden_dim: 128
+        learning_rate: 0.0015
+        lr_factor: 0.5
+        lr_patience: 2
+        max_text_len: 400
+        name: lstm
+        num_layers: 1
+        patience: 5
+        spatial_dropout: 0.2
+        val_split: 0.15
+        vocab_size: 15000
+        weight_decay: 0.0001
+    outs:
+    - path: models/lstm
+      hash: md5
+      md5: 7beab14c461be5dec134b17143903275.dir
+      size: 9472257
+      nfiles: 9
+    - path: reports/metrics/lstm.json
+      hash: md5
+      md5: f73327fa45ef69571e972af8d2423053
+      size: 463
+  evaluate:
+    cmd: python -m bbc_mlops.evaluate preprocessing=lemmatize
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 592958daaf78deacfaa2eab62ec3f054.dir
+      size: 4874698
+      nfiles: 3
+    - path: models/logreg
+      hash: md5
+      md5: 00eff6546e22fb13534155baa8cacccb.dir
+      size: 11205341
+      nfiles: 5
+    - path: models/lstm
+      hash: md5
+      md5: 7beab14c461be5dec134b17143903275.dir
+      size: 9472257
+      nfiles: 9
+    - path: models/naive_bayes
+      hash: md5
+      md5: e4a65166b05d5eea635a0525b1bcccf7.dir
+      size: 22269736
+      nfiles: 5
+    - path: reports/metrics/logreg.json
+      hash: md5
+      md5: 22863b0c07d2552db98d90a79d5111d9
+      size: 481
+    - path: reports/metrics/lstm.json
+      hash: md5
+      md5: f73327fa45ef69571e972af8d2423053
+      size: 463
+    - path: reports/metrics/naive_bayes.json
+      hash: md5
+      md5: fc7ec4e4da0ccf130221b8e9c0cc3b2f
+      size: 483
+    - path: src/bbc_mlops/evaluate.py
+      hash: md5
+      md5: 4919f6b6e5d5923bc7b24d17761f7a7e
+      size: 9662
+    - path: src/bbc_mlops/plotting.py
+      hash: md5
+      md5: 80fa7b67ab5e6b6892d404c2834648eb
+      size: 6889
+    params:
+      conf/config.yaml:
+        seed: 42
+    outs:
+    - path: reports/error_analysis.json
+      hash: md5
+      md5: fe96c74cede8ec92b03bd5f8c2168daa
+      size: 17867
+    - path: reports/figures/confusion_matrix_logreg.png
+      hash: md5
+      md5: c49269c12b3c4e7d3c6b93e0c01257f1
+      size: 130553
+    - path: reports/figures/confusion_matrix_lstm.png
+      hash: md5
+      md5: f7b1d3ebc716f6090f5004c13560148b
+      size: 133646
+    - path: reports/figures/confusion_matrix_naive_bayes.png
+      hash: md5
+      md5: cd700582bfff0692e827c0456c63c363
+      size: 128936
+    - path: reports/figures/model_comparison.png
+      hash: md5
+      md5: 54e9a629c2423c3fa28ed457280d3fb6
+      size: 77681
+    - path: reports/figures/wordclouds.png
+      hash: md5
+      md5: 4a3ecca7a48e65bf0d12c0b7ee66653e
+      size: 1188738
+    - path: reports/plots/confusion_logreg.csv
+      hash: md5
+      md5: 1749235d549b780a5289d5549a607a2c
+      size: 9046
+    - path: reports/plots/confusion_lstm.csv
+      hash: md5
+      md5: e86dcfc2e7ca24b3a8c796979a006f7d
+      size: 9017
+    - path: reports/plots/confusion_naive_bayes.csv
+      hash: md5
+      md5: d0ec3a73039ad592ee6bec7757e5e03c
+      size: 9062
+    - path: reports/plots/model_comparison.csv
+      hash: md5
+      md5: 16ff15bff6026812e2756e8e8eaab5e9
+      size: 283
+    - path: reports/summary_metrics.json
+      hash: md5
+      md5: cf6dead0a969c2ac2600501aae34c42b
+      size: 1535
+  quality_gate:
+    cmd: python -m bbc_mlops.quality_gate
+    deps:
+    - path: reports/summary_metrics.json
+      hash: md5
+      md5: cf6dead0a969c2ac2600501aae34c42b
+      size: 1535
+    - path: src/bbc_mlops/quality_gate.py
+      hash: md5
+      md5: b51e7324f90ec42a7615d9e265e15fe0
+      size: 2334
+    params:
+      conf/quality_gate/default.yaml:
+        min_accuracy: 0.93
+        min_macro_f1: 0.93
+    outs:
+    - path: reports/quality_gate.json
+      hash: md5
+      md5: 417cf7f5e0bfd0fac1ac6f98bc2adfed
+      size: 235

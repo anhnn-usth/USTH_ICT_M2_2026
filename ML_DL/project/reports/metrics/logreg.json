@@ -1,0 +1,17 @@
+{
+  "model": "logreg",
+  "accuracy": 0.97932,
+  "macro_f1": 0.97854,
+  "weighted_f1": 0.97934,
+  "macro_precision": 0.97957,
+  "macro_recall": 0.97767,
+  "train_seconds": 15.554,
+  "preprocessing": "lemmatize",
+  "data_hash": "ebef0b9ab8d41ef44a02487cb5d82418",
+  "git_sha": "4bbb180",
+  "mlflow_run_id": "b26ffd6c97e64171a86ce5f4db975a1b",
+  "mlflow_tracking_uri": "http://127.0.0.1:5000",
+  "mlflow_fallback": false,
+  "cv_accuracy_mean": 0.97114,
+  "cv_accuracy_std": 0.00307
+}

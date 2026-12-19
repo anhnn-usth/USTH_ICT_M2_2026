@@ -1,0 +1,5 @@
+model,display_name,accuracy,macro_f1,weighted_f1,train_seconds
+logreg,Logistic Regression,0.97932,0.97854,0.97934,15.554
+naive_bayes,Multinomial NB,0.97932,0.97826,0.9793,1.616
+lstm,BiLSTM (1-layer),0.9718,0.97044,0.97173,7.812
+bert,BERT (fine-tuned),0.98308,0.98271,0.98303,122.256

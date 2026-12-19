@@ -1,0 +1,22 @@
+defaults:
+  - data: bbc
+  - validation: default
+  - preprocessing: lemmatize
+  - features: tfidf
+  - model: logreg
+  - mlflow: local
+  - quality_gate: default
+  - _self_
+
+seed: 42
+
+paths:
+  reports_dir: reports
+  metrics_dir: reports/metrics
+  figures_dir: reports/figures
+  plots_dir: reports/plots
+  models_dir: models
+  validation_report: reports/validation_report.json
+  summary_metrics: reports/summary_metrics.json
+  error_analysis: reports/error_analysis.json
+  quality_gate_report: reports/quality_gate.json
