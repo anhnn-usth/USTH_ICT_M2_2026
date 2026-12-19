@@ -1,0 +1,42 @@
+name: stem
+lowercase: true
+remove_urls: true
+keep_alphabetic_only: true
+remove_stopwords: true
+keep_negation_stopwords:
+  - my
+  - haven't
+  - aren't
+  - can
+  - no
+  - why
+  - through
+  - herself
+  - she
+  - he
+  - himself
+  - you
+  - you're
+  - myself
+  - not
+  - here
+  - some
+  - do
+  - does
+  - did
+  - will
+  - don't
+  - doesn't
+  - didn't
+  - won't
+  - should
+  - should've
+  - couldn't
+  - mightn't
+  - mustn't
+  - shouldn't
+  - hadn't
+  - wasn't
+  - wouldn't
+min_token_length: 2
+normalization: stem

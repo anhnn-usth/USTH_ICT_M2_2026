@@ -1,0 +1,13 @@
+raw_path: data/raw/bbc-text.csv
+processed_dir: data/processed
+features_dir: data/features
+text_col: text
+label_col: category
+valid_labels:
+  - business
+  - entertainment
+  - politics
+  - sport
+  - tech
+test_size: 0.25
+stratify: true

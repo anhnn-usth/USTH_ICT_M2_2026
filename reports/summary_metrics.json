@@ -1,0 +1,55 @@
+{
+  "data_hash": "ebef0b9ab8d41ef44a02487cb5d82418",
+  "preprocessing": "lemmatize",
+  "n_train": 1594,
+  "n_test": 532,
+  "best_model": "logreg",
+  "best_accuracy": 0.97932,
+  "best_macro_f1": 0.97854,
+  "models": {
+    "logreg": {
+      "model": "logreg",
+      "display_name": "Logistic Regression",
+      "accuracy": 0.97932,
+      "macro_f1": 0.97854,
+      "weighted_f1": 0.97934,
+      "macro_precision": 0.97957,
+      "macro_recall": 0.97767,
+      "train_seconds": 15.554,
+      "mlflow_run_id": "b26ffd6c97e64171a86ce5f4db975a1b"
+    },
+    "naive_bayes": {
+      "model": "naive_bayes",
+      "display_name": "Multinomial NB",
+      "accuracy": 0.97932,
+      "macro_f1": 0.97826,
+      "weighted_f1": 0.9793,
+      "macro_precision": 0.98082,
+      "macro_recall": 0.97624,
+      "train_seconds": 1.616,
+      "mlflow_run_id": "b635c2c407d84ae98c60c7649a09d591"
+    },
+    "lstm": {
+      "model": "lstm",
+      "display_name": "BiLSTM (1-layer)",
+      "accuracy": 0.9718,
+      "macro_f1": 0.97044,
+      "weighted_f1": 0.97173,
+      "macro_precision": 0.97192,
+      "macro_recall": 0.96943,
+      "train_seconds": 7.812,
+      "mlflow_run_id": "c646486f9b9647a9bec8641a160051ed"
+    },
+    "bert": {
+      "model": "bert",
+      "display_name": "BERT (fine-tuned)",
+      "accuracy": 0.98308,
+      "macro_f1": 0.98271,
+      "weighted_f1": 0.98303,
+      "macro_precision": 0.98233,
+      "macro_recall": 0.98319,
+      "train_seconds": 122.256,
+      "mlflow_run_id": "89eb9c1777a44f22b83d9edd5cee0717"
+    }
+  }
+}

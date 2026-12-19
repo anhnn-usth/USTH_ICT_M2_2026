@@ -1,0 +1,18 @@
+{
+  "model": "bert",
+  "pretrained_model": "bert-base-uncased",
+  "accuracy": 0.98308,
+  "macro_f1": 0.98271,
+  "weighted_f1": 0.98303,
+  "macro_precision": 0.98233,
+  "macro_recall": 0.98319,
+  "best_epoch": 3,
+  "best_val_acc": 0.96667,
+  "train_seconds": 122.256,
+  "device": "cuda",
+  "data_hash": "ebef0b9ab8d41ef44a02487cb5d82418",
+  "git_sha": "4bbb180",
+  "mlflow_run_id": "89eb9c1777a44f22b83d9edd5cee0717",
+  "mlflow_tracking_uri": "http://127.0.0.1:5000",
+  "mlflow_fallback": false
+}

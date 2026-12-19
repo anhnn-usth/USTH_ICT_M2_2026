@@ -1,0 +1,140 @@
+vars:
+  - conf/pipeline.yaml
+
+stages:
+  validate:
+    cmd: python -m bbc_mlops.validate
+    deps:
+      - src/bbc_mlops/validate.py
+      - data/raw/bbc-text.csv
+    params:
+      - conf/data/bbc.yaml:
+          - raw_path
+          - text_col
+          - label_col
+          - valid_labels
+      - conf/validation/default.yaml:
+    outs:
+      - reports/validation_report.json:
+          cache: false
+
+  prepare:
+    cmd: python -m bbc_mlops.prepare preprocessing=${preprocessing}
+    deps:
+      - src/bbc_mlops/prepare.py
+      - data/raw/bbc-text.csv
+      - reports/validation_report.json
+    params:
+      - conf/config.yaml:
+          - seed
+      - conf/pipeline.yaml:
+          - preprocessing
+      - conf/data/bbc.yaml:
+          - raw_path
+          - text_col
+          - label_col
+          - valid_labels
+          - test_size
+          - stratify
+      - conf/preprocessing/${preprocessing}.yaml:
+    outs:
+      - data/processed
+
+  features:
+    cmd: python -m bbc_mlops.features preprocessing=${preprocessing}
+    deps:
+      - src/bbc_mlops/features.py
+      - data/processed
+    params:
+      - conf/config.yaml:
+          - seed
+      - conf/features/tfidf.yaml:
+    outs:
+      - data/features
+
+  train:
+    foreach:
+      logreg:
+        input_dir: data/features
+      naive_bayes:
+        input_dir: data/features
+      lstm:
+        input_dir: data/processed
+    do:
+      cmd: python -m bbc_mlops.train model=${key} preprocessing=${preprocessing}
+      deps:
+        - src/bbc_mlops/train.py
+        - src/bbc_mlops/models.py
+        - src/bbc_mlops/tracking.py
+        - src/bbc_mlops/plotting.py
+        - ${item.input_dir}
+      params:
+        - conf/config.yaml:
+            - seed
+        - conf/model/${key}.yaml:
+      outs:
+        - models/${key}
+      metrics:
+        - reports/metrics/${key}.json:
+            cache: false
+
+  evaluate:
+    cmd: python -m bbc_mlops.evaluate preprocessing=${preprocessing}
+    deps:
+      - src/bbc_mlops/evaluate.py
+      - src/bbc_mlops/plotting.py
+      - data/processed
+      - models/logreg
+      - models/naive_bayes
+      - models/lstm
+      - reports/metrics/logreg.json
+      - reports/metrics/naive_bayes.json
+      - reports/metrics/lstm.json
+    params:
+      - conf/config.yaml:
+          - seed
+    outs:
+      - reports/error_analysis.json:
+          cache: false
+      - reports/figures/confusion_matrix_logreg.png:
+          cache: false
+      - reports/figures/confusion_matrix_naive_bayes.png:
+          cache: false
+      - reports/figures/confusion_matrix_lstm.png:
+          cache: false
+    metrics:
+      - reports/summary_metrics.json:
+          cache: false
+    plots:
+      - reports/plots/confusion_logreg.csv:
+          cache: false
+          template: confusion
+          x: predicted
+          y: actual
+      - reports/plots/confusion_naive_bayes.csv:
+          cache: false
+          template: confusion
+          x: predicted
+          y: actual
+      - reports/plots/confusion_lstm.csv:
+          cache: false
+          template: confusion
+          x: predicted
+          y: actual
+      - reports/plots/model_comparison.csv:
+          cache: false
+      - reports/figures/model_comparison.png:
+          cache: false
+      - reports/figures/wordclouds.png:
+          cache: false
+
+  quality_gate:
+    cmd: python -m bbc_mlops.quality_gate
+    deps:
+      - src/bbc_mlops/quality_gate.py
+      - reports/summary_metrics.json
+    params:
+      - conf/quality_gate/default.yaml:
+    metrics:
+      - reports/quality_gate.json:
+          cache: false

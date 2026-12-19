@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "raw_path": "data/raw/bbc-text.csv",
+  "data_hash": "ebef0b9ab8d41ef44a02487cb5d82418",
+  "n_rows": 2126,
+  "columns": [
+    "category",
+    "text"
+  ],
+  "n_nulls": {
+    "category": 0,
+    "text": 0
+  },
+  "n_unique_texts": 2126,
+  "n_duplicate_texts": 0,
+  "class_distribution": {
+    "sport": 504,
+    "business": 503,
+    "politics": 403,
+    "entertainment": 369,
+    "tech": 347
+  },
+  "failure_count": 0,
+  "failures": []
+}

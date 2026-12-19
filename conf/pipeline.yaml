@@ -1,0 +1,2 @@
+# Pipeline-level group selector shared between DVC vars and Hydra CLI overrides.
+preprocessing: lemmatize

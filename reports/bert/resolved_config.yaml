@@ -1,0 +1,104 @@
+data:
+  raw_path: data/raw/bbc-text.csv
+  processed_dir: data/processed
+  features_dir: data/features
+  text_col: text
+  label_col: category
+  valid_labels:
+  - business
+  - entertainment
+  - politics
+  - sport
+  - tech
+  test_size: 0.25
+  stratify: true
+validation:
+  min_text_length: 10
+  allow_nulls: false
+  strict_labels: true
+  min_rows: 100
+preprocessing:
+  name: lemmatize
+  lowercase: true
+  remove_urls: true
+  keep_alphabetic_only: true
+  remove_stopwords: true
+  keep_negation_stopwords:
+  - my
+  - haven't
+  - aren't
+  - can
+  - false
+  - why
+  - through
+  - herself
+  - she
+  - he
+  - himself
+  - you
+  - you're
+  - myself
+  - not
+  - here
+  - some
+  - do
+  - does
+  - did
+  - will
+  - don't
+  - doesn't
+  - didn't
+  - won't
+  - should
+  - should've
+  - couldn't
+  - mightn't
+  - mustn't
+  - shouldn't
+  - hadn't
+  - wasn't
+  - wouldn't
+  min_token_length: 2
+  normalization: lemmatize
+features:
+  ngram_min: 1
+  ngram_max: 2
+  norm: l2
+  sublinear_tf: true
+  max_features: null
+  min_df: 1
+  max_df: 1.0
+model:
+  name: bert
+  family: transformer
+  pretrained_model: bert-base-uncased
+  max_length: 256
+  batch_size: 16
+  eval_batch_size: 32
+  epochs: 4
+  learning_rate: 3.0e-05
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  val_split: 0.15
+  save_weights: false
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  fallback_tracking_uri: sqlite:///mlflow_fallback.db
+  experiment_name: bbc-document-classification
+  connect_timeout_sec: 1.5
+  register_best: false
+  registered_model_name: bbc-news-classifier
+quality_gate:
+  min_accuracy: 0.93
+  min_macro_f1: 0.93
+seed: 42
+paths:
+  reports_dir: reports
+  metrics_dir: reports/metrics
+  figures_dir: reports/figures
+  plots_dir: reports/plots
+  models_dir: models
+  validation_report: reports/validation_report.json
+  summary_metrics: reports/summary_metrics.json
+  error_analysis: reports/error_analysis.json
+  quality_gate_report: reports/quality_gate.json

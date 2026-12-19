@@ -1,0 +1,45 @@
+{
+  "business": {
+    "precision": 0.9758064516129032,
+    "recall": 0.9603174603174603,
+    "f1-score": 0.968,
+    "support": 126.0
+  },
+  "entertainment": {
+    "precision": 0.9787234042553191,
+    "recall": 1.0,
+    "f1-score": 0.989247311827957,
+    "support": 92.0
+  },
+  "politics": {
+    "precision": 0.9803921568627451,
+    "recall": 0.9900990099009901,
+    "f1-score": 0.9852216748768473,
+    "support": 101.0
+  },
+  "sport": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 126.0
+  },
+  "tech": {
+    "precision": 0.9767441860465116,
+    "recall": 0.9655172413793104,
+    "f1-score": 0.9710982658959537,
+    "support": 87.0
+  },
+  "accuracy": 0.9830827067669173,
+  "macro avg": {
+    "precision": 0.9823332397554958,
+    "recall": 0.9831867423195522,
+    "f1-score": 0.9827134505201517,
+    "support": 532.0
+  },
+  "weighted avg": {
+    "precision": 0.9830648836915393,
+    "recall": 0.9830827067669173,
+    "f1-score": 0.9830294943302286,
+    "support": 532.0
+  }
+}

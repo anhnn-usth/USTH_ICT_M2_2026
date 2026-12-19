@@ -1,0 +1,17 @@
+{
+  "model": "lstm",
+  "accuracy": 0.9718,
+  "macro_f1": 0.97044,
+  "weighted_f1": 0.97173,
+  "macro_precision": 0.97192,
+  "macro_recall": 0.96943,
+  "train_seconds": 7.812,
+  "preprocessing": "lemmatize",
+  "data_hash": "ebef0b9ab8d41ef44a02487cb5d82418",
+  "git_sha": "4bbb180",
+  "mlflow_run_id": "c646486f9b9647a9bec8641a160051ed",
+  "mlflow_tracking_uri": "http://127.0.0.1:5000",
+  "mlflow_fallback": false,
+  "best_epoch": 19,
+  "best_val_acc": 0.96667
+}

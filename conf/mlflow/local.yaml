@@ -1,0 +1,6 @@
+tracking_uri: http://127.0.0.1:5000
+fallback_tracking_uri: sqlite:///mlflow_fallback.db
+experiment_name: bbc-document-classification
+connect_timeout_sec: 1.5
+register_best: false
+registered_model_name: bbc-news-classifier
